@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Account - Simit &amp; Saffron</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #723c3b;
+      --burgundy-dark: #52352c;
+      --stone: #d9cdc8;
+      --gold: #d99500;
+      --gold-dark: #b77b00;
+      --paper: #f2efe5;
+      --card: #efebe2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', Arial, sans-serif;
+      background-color: var(--paper);
+      color: #292522;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background-color: #f4f1ea;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #b7aa9a;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      color: var(--burgundy);
+      font-size: 21px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .navlinks a.active,
+    .navlinks a:hover {
+      color: var(--gold);
+    }
+
+    .cart-link {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .cart-badge {
+      background-color: var(--burgundy-dark);
+      color: #ffffff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 50%;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #512c2b, #723c3b, #512b2a);
+      color: #ffffff;
+      padding: 50px 8%;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #eadbd0;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .box {
+      background-color: var(--card);
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(64, 43, 32, 0.08);
+    }
+
+    .box h2,
+    .session-card h2,
+    .orders-card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--burgundy);
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #b9aaa3;
+      border-radius: 6px;
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px;
+      background-color: var(--gold);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn:hover {
+      background-color: var(--gold-dark);
+    }
+
+    .btn-logout,
+    .clear-orders-btn {
+      margin-top: 12px;
+      padding: 10px 18px;
+      background-color: var(--burgundy);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-logout:hover,
+    .clear-orders-btn:hover {
+      background-color: var(--burgundy-dark);
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #053900;
+      font-weight: 600;
+    }
+
+    .session-card,
+    .orders-card {
+      grid-column: 1 / -1;
+      background-color: var(--stone);
+      padding: 22px 26px;
+      border-radius: 14px;
+    }
+
+    .session-card p,
+    .orders-card .description {
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 6px;
+      color: #3d3530;
+    }
+
+    .order-history-item {
+      background-color: #f4f1ea;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .order-history-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .order-history-meta {
+      font-size: 13px;
+      color: #514943;
+      line-height: 1.6;
+    }
+
+    .order-history-list {
+      margin: 8px 0 0 18px;
+      font-size: 13px;
+      color: #292522;
+    }
+
+    footer {
+      background-color: var(--burgundy);
+      color: #f2e9dc;
+      padding: 40px 20px;
+      margin-top: 60px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #f0d69e;
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      display: block;
+      color: #f2e9dc;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        justify-content: center;
+      }
+
+      .nav-right,
+      .navlinks {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .container,
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html#home" class="brand">SIMIT <span>&amp;</span> SAFFRON ❖</a>
+
+    <div class="nav-right">
+      <nav aria-label="Main Navigation">
+        <ul class="navlinks">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="order.html">Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="account.html" class="active">Account</a></li>
+          <li><a href="#footer">About</a></li>
+        </ul>
+      </nav>
+
+      <a href="order.html" class="cart-link">
+        Tray <span class="cart-badge" id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Café Member Account</h1>
+    <p>Create an account, log in, recover or update your password, and view your order history.</p>
+  </section>
+
+  <main class="container">
+    <section class="session-card">
+      <h2>Account Status</h2>
+      <p id="activeUserText">Status: Not signed in (local browser demo).</p>
+      <button type="button" class="btn-logout" id="logoutBtn" style="display: none;">Log Out</button>
+    </section>
+
+    <section class="orders-card">
+      <h2>Order History</h2>
+      <p class="description" id="ordersDescription">Your recent demo orders for this account appear below.</p>
+      <div id="previousOrdersList"></div>
+      <button type="button" class="clear-orders-btn" id="clearOrdersBtn" style="display: none;">Clear Order History</button>
+    </section>
+
+    <section class="box">
+      <h2>Create Account</h2>
+      <form id="registerForm">
+        <div class="field">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" required>
+        </div>
+        <div class="field">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" required>
+        </div>
+        <div class="field">
+          <label for="regPass">Password</label>
+          <input type="password" id="regPass" minlength="8" required>
+        </div>
+        <div class="field">
+          <label for="confirmPass">Confirm Password</label>
+          <input type="password" id="confirmPass" required>
+        </div>
+        <button type="submit" class="btn">Create Account</button>
+        <p class="status" id="regStatus"></p>
+      </form>
+    </section>
+
+    <section class="box">
+      <h2>Log In</h2>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required>
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" required>
+        </div>
+        <button type="submit" class="btn">Log In</button>
+        <p class="status" id="loginStatus"></p>
+      </form>
+    </section>
+
+    <section class="box">
+      <h2>Recover Password</h2>
+      <form id="recoverForm">
+        <div class="field">
+          <label for="recoverEmail">Registered Email</label>
+          <input type="email" id="recoverEmail" required>
+        </div>
+        <button type="submit" class="btn">Send Recovery Hint</button>
+        <p class="status" id="recoverStatus"></p>
+      </form>
+    </section>
+
+    <section class="box">
+      <h2>Update Password</h2>
+      <form id="updatePassForm">
+        <div class="field">
+          <label for="updateEmail">Account Email</label>
+          <input type="email" id="updateEmail" required>
+        </div>
+        <div class="field">
+          <label for="currentPass">Current Password</label>
+          <input type="password" id="currentPass" required>
+        </div>
+        <div class="field">
+          <label for="newPass">New Password</label>
+          <input type="password" id="newPass" minlength="8" required>
+        </div>
+        <div class="field">
+          <label for="confirmNewPass">Confirm New Password</label>
+          <input type="password" id="confirmNewPass" required>
+        </div>
+        <button type="submit" class="btn">Update Password</button>
+        <p class="status" id="updateStatus"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>SIMIT &amp; SAFFRON ❖</h4>
+        <p>Freshly baked simit, saffron-kissed coffee, flaky pastries, and sweet desserts served with warm hospitality.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html#home">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="order.html">Order</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
+        <a href="#footer">About</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>FSKTM, UTHM, Parit Raja, Batu Pahat, Johor, Malaysia</p>
+        <p>Daily: 9:00 AM – 10:00 PM</p>
+        <p>Phone: +60 7-123 4567</p>
+        <p>Email: hello@simitandsaffron.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const USER_KEY = "simitSaffronUser";
+    const GUEST_KEY = "simitSaffronGuest";
+
+    try {
+      const cart = JSON.parse(localStorage.getItem("simitSaffronCart")) || [];
+      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+    } catch (e) {}
+
+    function getSavedUser() {
+      try {
+        return JSON.parse(localStorage.getItem(USER_KEY));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function isGuestLoggedIn() {
+      return localStorage.getItem(GUEST_KEY) === "true";
+    }
+
+    function getOrdersKeyForUser(u) {
+      if (u && u.loggedIn && u.email) {
+        return "simitSaffronOrders_" + u.email.trim().toLowerCase();
+      }
+      return "simitSaffronOrders_guest";
+    }
+
+    function refreshUserStatus() {
+      const u = getSavedUser();
+      const guest = isGuestLoggedIn();
+      const el = document.getElementById("activeUserText");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      if (u && u.loggedIn) {
+        el.textContent = "Signed in as: " + u.name + " (" + u.email + ")";
+        logoutBtn.style.display = "inline-block";
+      } else if (guest) {
+        el.textContent = "Signed in as: Guest (local browser demo).";
+        logoutBtn.style.display = "inline-block";
+      } else if (u) {
+        el.textContent = "Registered account: " + u.name + " (" + u.email + ") — Currently signed out.";
+        logoutBtn.style.display = "none";
+      } else {
+        el.textContent = "Status: No account created yet in this browser.";
+        logoutBtn.style.display = "none";
+      }
+    }
+
+    function renderPreviousOrders() {
+      const u = getSavedUser();
+      const key = getOrdersKeyForUser(u);
+      const container = document.getElementById("previousOrdersList");
+      const desc = document.getElementById("ordersDescription");
+      const clearBtn = document.getElementById("clearOrdersBtn");
+      let orders = [];
+
+      desc.textContent = (u && u.loggedIn)
+        ? "Order history for " + u.name + " (" + u.email + ")."
+        : "Guest order history (log in to view or save orders under your account).";
+
+      try {
+        orders = JSON.parse(localStorage.getItem(key)) || [];
+      } catch (e) {
+        orders = [];
+      }
+
+      if (!orders.length) {
+        container.innerHTML = '<p class="order-history-meta">No previous orders yet. <a href="menu.html" style="color: #723c3b; font-weight: 700; text-decoration: underline;">Place an order</a> to see it here.</p>';
+        clearBtn.style.display = "none";
+        return;
+      }
+
+      clearBtn.style.display = "inline-block";
+      container.innerHTML = orders.map(order => `
+        <div class="order-history-item">
+          <div class="order-history-header">
+            <span>Order #${order.id} — ${order.customerName}</span>
+            <span>${order.total}</span>
+          </div>
+          <div class="order-history-meta">
+            ${order.date} • ${order.mode} (${order.time}) • ${order.payment}
+          </div>
+          <ul class="order-history-list">
+            ${order.items.map(i => `<li>${i.qty}× ${i.name} (RM ${(i.price * i.qty).toFixed(2)})</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", function() {
+      const u = getSavedUser();
+      if (u) {
+        u.loggedIn = false;
+        localStorage.setItem(USER_KEY, JSON.stringify(u));
+      }
+      localStorage.removeItem(GUEST_KEY);
+      refreshUserStatus();
+      renderPreviousOrders();
+    });
+
+    document.getElementById("clearOrdersBtn").addEventListener("click", function() {
+      const key = getOrdersKeyForUser(getSavedUser());
+      localStorage.removeItem(key);
+      renderPreviousOrders();
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const password = document.getElementById("regPass").value;
+      const confirmPassword = document.getElementById("confirmPass").value;
+
+      const status = document.getElementById("regStatus");
+      const existingUser = getSavedUser();
+
+      if (existingUser && existingUser.email.toLowerCase() === email) {
+        status.textContent = "This email is already registered.";
+        return;
+      }
+
+      if (password.length < 8) {
+        status.textContent = "Password must contain at least 8 characters.";
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        status.textContent = "Passwords do not match. Please try again.";
+        return;
+      }
+
+      const user = {
+        name: name,
+        email: email,
+        password: password,
+        loggedIn: true
+      };
+
+      localStorage.setItem(USER_KEY, JSON.stringify(user));
+      localStorage.removeItem(GUEST_KEY);
+      status.textContent = "Account created successfully! Welcome, " + name + ".";
+      refreshUserStatus();
+      renderPreviousOrders();
+      this.reset();
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPass").value;
+      const u = getSavedUser();
+      const status = document.getElementById("loginStatus");
+      if (u && u.email.toLowerCase() === email && u.password === pass) {
+        u.loggedIn = true;
+        localStorage.setItem(USER_KEY, JSON.stringify(u));
+        localStorage.removeItem(GUEST_KEY);
+        status.textContent = "Welcome back, " + u.name + "!";
+      } else {
+        status.textContent = "Email or password did not match a local demo account.";
+      }
+      refreshUserStatus();
+      renderPreviousOrders();
+    });
+
+    document.getElementById("recoverForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const email = document.getElementById("recoverEmail").value.trim().toLowerCase();
+      const u = getSavedUser();
+      const status = document.getElementById("recoverStatus");
+
+      if (u && u.email.toLowerCase() === email) {
+        status.textContent = "Password recovery request received. Please follow the instructions sent to your registered email.";
+      } else {
+        status.textContent = "If this email is registered, password recovery instructions will be sent.";
+      }
+    });
+
+    document.getElementById("updatePassForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("updateEmail").value.trim().toLowerCase();
+      const currentPass = document.getElementById("currentPass").value;
+      const newPass = document.getElementById("newPass").value;
+      const confirmNewPass = document.getElementById("confirmNewPass").value;
+
+      const u = getSavedUser();
+      const status = document.getElementById("updateStatus");
+
+      if (!u || u.email.toLowerCase() !== email) {
+        status.textContent = "No matching account found.";
+        return;
+      }
+
+      if (u.password !== currentPass) {
+        status.textContent = "Your current password is incorrect.";
+        return;
+      }
+
+      if (newPass.length < 8) {
+        status.textContent = "New password must contain at least 8 characters.";
+        return;
+      }
+
+      if (newPass !== confirmNewPass) {
+        status.textContent = "New passwords do not match.";
+        return;
+      }
+
+      u.password = newPass;
+      localStorage.setItem(USER_KEY, JSON.stringify(u));
+
+      status.textContent = "Password updated successfully!";
+      this.reset();
+    });
+
+    refreshUserStatus();
+    renderPreviousOrders();
+  </script>
+</body>
+</html>

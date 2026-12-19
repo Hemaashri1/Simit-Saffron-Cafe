@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Location - Simit &amp; Saffron</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #723c3b;
+      --burgundy-dark: #52352c;
+      --stone: #d9cdc8;
+      --gold: #d99500;
+      --gold-dark: #b77b00;
+      --paper: #f2efe5;
+      --card: #efebe2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', Arial, sans-serif;
+      background-color: var(--paper);
+      color: #292522;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background-color: #f4f1ea;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #b7aa9a;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      color: var(--burgundy);
+      font-size: 21px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .navlinks a.active,
+    .navlinks a:hover {
+      color: var(--gold);
+    }
+
+    .cart-link {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .cart-badge {
+      background-color: var(--burgundy-dark);
+      color: #ffffff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 50%;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #512c2b, #723c3b, #512b2a);
+      color: #ffffff;
+      padding: 55px 8%;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #e6d8d2;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(34px, 5vw, 52px);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #eadbd0;
+      font-size: 14px;
+      max-width: 600px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background-color: var(--card);
+      padding: 26px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(64, 43, 32, 0.08);
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--burgundy);
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .info-block {
+      margin-bottom: 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #3d3530;
+    }
+
+    .info-block strong {
+      color: var(--burgundy-dark);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 240px;
+      border: 1px solid #b7aa9a;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--burgundy-dark);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #b9aaa3;
+      border-radius: 6px;
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--gold);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--gold-dark);
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #053900;
+      font-weight: 600;
+    }
+
+    footer {
+      background-color: var(--burgundy);
+      color: #f2e9dc;
+      padding: 40px 20px;
+      margin-top: 60px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #f0d69e;
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      display: block;
+      color: #f2e9dc;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        justify-content: center;
+      }
+
+      .nav-right,
+      .navlinks {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .container,
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html#home" class="brand">SIMIT <span>&amp;</span> SAFFRON ❖</a>
+
+    <div class="nav-right">
+      <nav aria-label="Main Navigation">
+        <ul class="navlinks">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="order.html">Order</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <li><a href="account.html">Account</a></li>
+          <li><a href="#footer">About</a></li>
+        </ul>
+      </nav>
+
+      <a href="order.html" class="cart-link">
+        Tray <span class="cart-badge" id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="hero-tag">A Taste of Anatolia • FSKTM, UTHM</p>
+    <h1>Contact &amp; Location</h1>
+    <p>Visit us at FSKTM, UTHM for fresh simit, table reservations, catering inquiries, or feedback.</p>
+  </section>
+
+  <main class="container">
+    <section class="card">
+      <h2>Find Us</h2>
+
+      <div class="info-block">
+        <strong>Address</strong>
+        FSKTM, UTHM, Parit Raja, Batu Pahat, Johor, Malaysia
+      </div>
+
+      <div class="info-block">
+        <strong>Opening Hours</strong>
+        Daily: 9:00 AM – 10:00 PM
+      </div>
+
+      <div class="info-block">
+        <strong>Contact</strong>
+        Phone: +60 7-123 4567<br>
+        Email: hello@simitandsaffron.com
+      </div>
+
+      <iframe
+        class="map-frame"
+        title="FSKTM, UTHM Map"
+        src="https://maps.google.com/maps?q=FSKTM+UTHM+Parit+Raja+Batu+Pahat+Johor&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </section>
+
+    <section class="card">
+      <h2>Send an Inquiry or Reservation</h2>
+      <form id="contactForm">
+        <div class="field">
+          <label for="contactName">Your Name</label>
+          <input type="text" id="contactName" required>
+        </div>
+
+        <div class="field">
+          <label for="contactEmail">Email Address</label>
+          <input type="email" id="contactEmail" required>
+        </div>
+
+        <div class="field">
+          <label for="inquiryType">Topic</label>
+          <select id="inquiryType">
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="Table Reservation">Table Reservation</option>
+            <option value="Event / Group Order">Event / Group Order</option>
+            <option value="Feedback">Feedback</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="preferredDate">Preferred Date (Optional)</label>
+          <input type="date" id="preferredDate">
+        </div>
+
+        <div class="field">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" placeholder="Tell us how we can help..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Send Message</button>
+        <p class="status" id="contactStatus"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>SIMIT &amp; SAFFRON ❖</h4>
+        <p>Freshly baked simit, saffron-kissed coffee, flaky pastries, and sweet desserts served with warm hospitality.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html#home">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="order.html">Order</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
+        <a href="#footer">About</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>FSKTM, UTHM, Parit Raja, Batu Pahat, Johor, Malaysia</p>
+        <p>Daily: 9:00 AM – 10:00 PM</p>
+        <p>Phone: +60 7-123 4567</p>
+        <p>Email: hello@simitandsaffron.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    try {
+      const cart = JSON.parse(localStorage.getItem("simitSaffronCart")) || [];
+      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+    } catch (e) {}
+
+    const dateInput = document.getElementById("preferredDate");
+    if (dateInput) {
+      dateInput.min = new Date().toISOString().split("T")[0];
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const topic = document.getElementById("inquiryType").value;
+      document.getElementById("contactStatus").textContent =
+        "Thank you, " + name + "! Your " + topic.toLowerCase() + " has been recorded for FSKTM, UTHM.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>

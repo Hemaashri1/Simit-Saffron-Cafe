@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order &amp; Checkout - Simit &amp; Saffron</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #723c3b;
+      --burgundy-dark: #52352c;
+      --gold: #d99500;
+      --gold-dark: #b77b00;
+      --paper: #f2efe5;
+      --card: #efebe2;
+      --stone: #d9cdc8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', Arial, sans-serif;
+      background-color: var(--paper);
+      color: #292522;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background-color: #f4f1ea;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #b7aa9a;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      color: var(--burgundy);
+      font-size: 21px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks a {
+      color: #292522;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .navlinks a.active,
+    .navlinks a:hover {
+      color: var(--gold);
+    }
+
+    .cart-link {
+      color: #292522;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .cart-badge {
+      background-color: var(--burgundy-dark);
+      color: #ffffff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 50%;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #512c2b, #723c3b, #512b2a);
+      color: #ffffff;
+      padding: 55px 8%;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #e6d8d2;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(34px, 5vw, 54px);
+      margin: 12px 0;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: #eadbd0;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .right-column {
+      background-color: var(--card);
+      padding: 25px;
+      border-radius: 14px;
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(64, 43, 32, 0.08);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--burgundy);
+      margin-bottom: 14px;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      flex: 1;
+      min-width: 100px;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid #b5ada0;
+      border-radius: 25px;
+      background-color: var(--card);
+      color: #292522;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .pill-btn.selected {
+      background-color: var(--burgundy);
+      color: #ffffff;
+      border-color: var(--burgundy);
+    }
+
+    .food-card {
+      background-color: var(--card);
+      padding: 15px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(64, 43, 32, 0.06);
+    }
+
+    .food-info h4 {
+      margin-bottom: 4px;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--burgundy);
+      font-size: 16px;
+    }
+
+    .food-info p {
+      font-size: 12px;
+      color: #514943;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+      flex-wrap: wrap;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #b5ada0;
+      background-color: var(--stone);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .empty-msg {
+      background-color: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .empty-msg a {
+      color: var(--burgundy);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      font-size: 13px;
+      color: var(--burgundy-dark);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #b5ada0;
+      border-radius: 6px;
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--burgundy);
+      border-top: 1px solid #b5ada0;
+      padding-top: 12px;
+      margin: 15px 0;
+    }
+
+    .order-btn {
+      width: 100%;
+      background-color: var(--gold);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .order-btn:hover {
+      background-color: var(--gold-dark);
+    }
+
+    .order-status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #053900;
+      font-weight: 600;
+    }
+
+    footer {
+      background-color: var(--burgundy);
+      color: #f2e9dc;
+      padding: 40px 20px;
+      margin-top: 60px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #f0d69e;
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      display: block;
+      color: #f2e9dc;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        justify-content: center;
+      }
+
+      .nav-right,
+      .navlinks {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .hero {
+        padding: 40px 20px;
+      }
+
+      .container,
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .food-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html#home" class="brand">SIMIT <span>&amp;</span> SAFFRON ❖</a>
+
+    <div class="nav-right">
+      <nav aria-label="Main Navigation">
+        <ul class="navlinks">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="order.html" class="active">Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="account.html">Account</a></li>
+          <li><a href="#footer">About</a></li>
+        </ul>
+      </nav>
+
+      <a href="order.html" class="cart-link">
+        Tray <span class="cart-badge" id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="hero-tag">A Taste of Anatolia • FSKTM, UTHM</p>
+    <h1>Order &amp; Checkout</h1>
+    <p>Review your selected items, choose your preferred pickup time, and complete your order.</p>
+  </section>
+
+  <form class="container" onsubmit="placeOrder(event)">
+    <div class="left-column">
+      <h2>Your Order Tray &amp; Service Mode</h2>
+
+      <div class="pill-group" id="modeGroup">
+        <button type="button" class="pill-btn selected" onclick="chooseOption(this, 'modeGroup')">Dine-In</button>
+        <button type="button" class="pill-btn" onclick="chooseOption(this, 'modeGroup')">Pickup</button>
+        <button type="button" class="pill-btn" onclick="chooseOption(this, 'modeGroup')">Delivery</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <h2 style="margin-top: 28px;">Customer Details</h2>
+
+      <label class="form-label" for="custName">Customer Name</label>
+      <input type="text" id="custName" class="text-input" placeholder="Enter your full name" required>
+
+      <label class="form-label" for="custPhone">Phone Number</label>
+      <input type="tel" id="custPhone" class="text-input" placeholder="e.g., +60 12-345 6789" required>
+
+      <label class="form-label" for="pickupTime" id="pickupTimeLabel">Preferred Dining Time (Optional)</label>
+      <input type="time" id="pickupTime" class="text-input">
+
+      <label class="form-label" for="custNotes">Special Notes (Optional)</label>
+      <input type="text" id="custNotes" class="text-input" placeholder="Less sweet, extra napkins, etc.">
+    </div>
+
+    <div class="right-column">
+      <h2 style="text-align: center;">Order Summary</h2>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="subtotalText">RM 0.00</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Service Tax (6%)</span>
+        <span id="taxText">RM 0.00</span>
+      </div>
+
+      <div class="total-row">
+        <span>Total</span>
+        <span id="totalText">RM 0.00</span>
+      </div>
+
+      <p class="form-label">Payment Method</p>
+      <div class="radio-group" id="payGroup">
+        <label class="radio-option">
+          <input type="radio" name="paymentMethod" value="Pay at Counter" checked>
+          Pay at Counter
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="paymentMethod" value="Credit Card">
+          Credit Card
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="paymentMethod" value="QR Pay">
+          QR Pay
+        </label>
+      </div>
+
+      <button type="submit" class="order-btn">Place Order</button>
+      <p class="order-status" id="orderStatus"></p>
+    </div>
+  </form>
+
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>SIMIT &amp; SAFFRON ❖</h4>
+        <p>Freshly baked simit, saffron-kissed coffee, flaky pastries, and sweet desserts served with warm hospitality.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html#home">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="order.html">Order</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
+        <a href="#footer">About</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>FSKTM, UTHM, Parit Raja, Batu Pahat, Johor, Malaysia</p>
+        <p>Daily: 9:00 AM – 10:00 PM</p>
+        <p>Phone: +60 7-123 4567</p>
+        <p>Email: hello@simitandsaffron.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CART_KEY = "simitSaffronCart";
+    const USER_KEY = "simitSaffronUser";
+    const TAX_RATE = 0.06;
+
+    function getOrdersKey() {
+      try {
+        const user = JSON.parse(localStorage.getItem(USER_KEY));
+        if (user && user.loggedIn && user.email) {
+          return "simitSaffronOrders_" + user.email.trim().toLowerCase();
+        }
+      } catch (e) {}
+      return "simitSaffronOrders_guest";
+    }
+
+    function loadCart() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(CART_KEY));
+        if (Array.isArray(stored)) {
+          return stored;
+        }
+        return [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    let cart = loadCart();
+
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
+    function saveOrderHistory(order) {
+      const key = getOrdersKey();
+      let orders = [];
+      try {
+        orders = JSON.parse(localStorage.getItem(key)) || [];
+        if (!Array.isArray(orders)) orders = [];
+      } catch (e) {
+        orders = [];
+      }
+      orders.unshift(order);
+      localStorage.setItem(key, JSON.stringify(orders));
+    }
+
+    function chooseOption(clickedButton, groupId) {
+      const group = document.getElementById(groupId);
+      const buttons = group.getElementsByClassName("pill-btn");
+
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("selected");
+      }
+
+      clickedButton.classList.add("selected");
+
+      if (groupId === "modeGroup") {
+        updateTimeField();
+      }
+    }
+
+    function updateTimeField() {
+      const mode = document.querySelector("#modeGroup .pill-btn.selected").textContent.trim();
+      const timeLabel = document.getElementById("pickupTimeLabel");
+      const timeInput = document.getElementById("pickupTime");
+
+      if (mode === "Dine-In") {
+        timeLabel.textContent = "Preferred Dining Time (Optional)";
+        timeInput.required = false;
+      } else if (mode === "Pickup") {
+        timeLabel.textContent = "Preferred Pickup Time";
+        timeInput.required = true;
+      } else if (mode === "Delivery") {
+        timeLabel.textContent = "Preferred Delivery Time";
+        timeInput.required = true;
+      }
+    }
+
+    function changeItemQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById("cartItemsList");
+      listEl.innerHTML = "";
+
+      if (cart.length === 0) {
+        listEl.innerHTML = '<div class="empty-msg">Your tray is currently empty. <a href="menu.html">Browse the Menu</a> to add items.</div>';
+      } else {
+        cart.forEach((item, index) => {
+          const lineTotal = item.price * item.qty;
+          const card = document.createElement("div");
+          card.className = "food-card";
+          card.innerHTML = `
+            <div class="food-info">
+              <h4>${item.name}</h4>
+              <p>RM ${item.price.toFixed(2)} each</p>
+            </div>
+            <div class="qty-box">
+              <button type="button" class="qty-btn" onclick="changeItemQty(${index}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeItemQty(${index}, 1)">+</button>
+              <span style="margin-left: 8px;">RM ${lineTotal.toFixed(2)}</span>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const tax = subtotal * TAX_RATE;
+      const total = subtotal + tax;
+
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("subtotalText").textContent = "RM " + subtotal.toFixed(2);
+      document.getElementById("taxText").textContent = "RM " + tax.toFixed(2);
+      document.getElementById("totalText").textContent = "RM " + total.toFixed(2);
+    }
+
+    function placeOrder(event) {
+      event.preventDefault();
+      if (cart.length === 0) {
+        alert("Please add at least one item before placing an order.");
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const pickupTime = document.getElementById("pickupTime").value || "As soon as possible";
+      const notes = document.getElementById("custNotes").value.trim();
+      const mode = document.querySelector("#modeGroup .pill-btn.selected").textContent.trim();
+      const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const totalText = document.getElementById("totalText").textContent;
+
+      const newOrder = {
+        id: "SS-" + Date.now().toString().slice(-5),
+        date: new Date().toLocaleString(),
+        customerName: name,
+        phone: phone,
+        mode: mode,
+        time: pickupTime,
+        payment: payment,
+        notes: notes,
+        total: totalText,
+        items: cart.map(item => ({ name: item.name, qty: item.qty, price: item.price }))
+      };
+
+      saveOrderHistory(newOrder);
+
+      document.getElementById("orderStatus").textContent =
+        "Order Confirmed (" + newOrder.id + ")! Redirecting to Menu...";
+
+      cart = [];
+      saveCart();
+      updateTimeField();
+      renderCart();
+      event.target.reset();
+
+      setTimeout(function() {
+        window.location.href = "menu.html";
+      }, 600);
+    }
+
+    updateTimeField();
+    renderCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu - Simit &amp; Saffron</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #dddacb;
+    --burgundy: #723c3b;
+    --burgundy-dark: #52352c;
+    --navy: #002d55;
+    --stone: #d9cdc8;
+    --gold: #d99500;
+    --gold-dark: #b77b00;
+    --paper: #f2efe5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: #292522;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.navbar {
+    background-color: #f4f1ea;
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #b7aa9a;
+}
+
+.brand {
+    font: 700 21px 'Playfair Display', serif;
+    color: var(--burgundy);
+}
+
+.brand span { color: var(--gold); }
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.navlinks {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.navlinks a {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.navlinks a:hover,
+.navlinks a.active { color: var(--gold); }
+
+.cart-link {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.cart-badge {
+    background-color: var(--burgundy-dark);
+    color: #ffffff;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 50%;
+}
+
+.menu-banner {
+    background: linear-gradient(120deg, #512c2b, #723c3b, #512b2a);
+    color: white;
+    text-align: center;
+    padding: 56px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.eyebrow {
+    color: #e4bd70;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.menu-banner h1 {
+    font: 700 clamp(34px, 5vw, 52px) 'Playfair Display', serif;
+    margin-bottom: 12px;
+}
+
+.menu-banner p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #eadbd0;
+    line-height: 1.7;
+}
+
+.menu-area {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 22px 80px;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    border: 1px solid var(--burgundy);
+    background: var(--stone);
+    color: var(--burgundy);
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gold);
+    color: white;
+    border-color: var(--gold);
+}
+
+.category-label {
+    font: 700 27px 'Playfair Display', serif;
+    color: var(--burgundy);
+    text-align: center;
+    margin: 40px 0 22px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.product-card {
+    background: #e5d9d1;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 13px rgba(64, 43, 32, 0.12);
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(64, 43, 32, 0.2);
+}
+
+.product-image {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    display: block;
+    background: #d9cdc8;
+}
+
+.product-info {
+    padding: 19px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.product-info h3 {
+    font: 700 21px 'Playfair Display', serif;
+    color: var(--burgundy);
+    margin-bottom: 9px;
+}
+
+.product-info p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #514943;
+    min-height: 42px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.price {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.order-btn {
+    background: var(--gold);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.order-btn:hover {
+    background: var(--burgundy);
+}
+
+/* Auth Popup Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(41, 37, 34, 0.65);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-box {
+    background: var(--paper);
+    border-top: 5px solid var(--gold);
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--burgundy);
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    font-size: 14px;
+    color: #514943;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-btn-primary {
+    background: var(--gold);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-btn-primary:hover {
+    background: var(--gold-dark);
+}
+
+.modal-btn-secondary {
+    background: var(--burgundy);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-btn-secondary:hover {
+    background: var(--burgundy-dark);
+}
+
+.modal-btn-cancel {
+    background: transparent;
+    color: #514943;
+    border: 1px solid #b7aa9a;
+    border-radius: 6px;
+    padding: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+footer {
+    background: var(--burgundy);
+    color: #f2e9dc;
+    padding: 40px 20px;
+    border-top: 4px solid var(--gold);
+}
+
+.footer-inner {
+    max-width: 1050px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    color: #f0d69e;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.footer-col p,
+.footer-col a {
+    display: block;
+    color: #f2e9dc;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-right,
+    .navlinks {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html#home" class="brand">
+        SIMIT <span>&amp;</span> SAFFRON ❖
+    </a>
+
+    <div class="nav-right">
+        <nav aria-label="Main Navigation">
+            <ul class="navlinks">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="order.html">Order</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="account.html">Account</a></li>
+                <li><a href="#footer">About</a></li>
+            </ul>
+        </nav>
+
+        <a href="order.html" class="cart-link">
+            Tray <span class="cart-badge" id="cartCount">0</span>
+        </a>
+    </div>
+</header>
+
+<section class="menu-banner" id="menu">
+    <div class="eyebrow">Freshly Prepared • FSKTM, UTHM</div>
+    <h1>Our Heritage Menu</h1>
+    <p>Savor the authentic taste of Anatolian tradition, from delicate desserts to freshly baked pastries and traditional drinks.</p>
+</section>
+
+<main class="menu-area">
+    <div class="filters">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="dessert">Turkish Desserts</button>
+        <button type="button" class="filter-btn" data-filter="pastry">Turkish Pastries</button>
+        <button type="button" class="filter-btn" data-filter="beverage">Beverages</button>
+    </div>
+
+    <div id="menuProducts"></div>
+</main>
+
+<!-- Login / Guest Popup Modal -->
+<div class="modal-overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-box">
+        <h3 id="authModalTitle">Sign In to Continue</h3>
+        <p>Please log in or create an account to add items to your order, or continue as a guest.</p>
+        <div class="modal-actions">
+            <button type="button" class="modal-btn-primary" onclick="goToAccount()">Login / Create Account</button>
+            <button type="button" class="modal-btn-secondary" onclick="continueAsGuest()">Sign In as Guest</button>
+            <button type="button" class="modal-btn-cancel" onclick="closeAuthModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<footer id="footer">
+    <div class="footer-inner">
+        <div class="footer-col">
+            <h4>SIMIT &amp; SAFFRON ❖</h4>
+            <p>Turkish flavours, traditional warmth. Student Web Technology Project — Afiyet olsun!</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Pages</h4>
+            <a href="index.html#home">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="order.html">Order</a>
+            <a href="contact.html">Contact</a>
+            <a href="account.html">Account</a>
+            <a href="#footer">About</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Visit Us</h4>
+            <p>FSKTM, UTHM, Parit Raja, Batu Pahat, Johor, Malaysia</p>
+            <p>Daily: 9:00 AM – 10:00 PM</p>
+            <p>Phone: +60 7-123 4567</p>
+            <p>Email: hello@simitandsaffron.com</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+const CART_KEY = "simitSaffronCart";
+const USER_KEY = "simitSaffronUser";
+const GUEST_KEY = "simitSaffronGuest";
+let pendingItem = null;
+
+const menu = [
+    {
+        category: "dessert",
+        name: "Baklava",
+        description: "Layers of crisp filo pastry filled with pistachios and sweet syrup.",
+        price: 15,
+        image: "https://cdn.tasteatlas.com/images/recipes/105a4e88dca44f4a81dbaf6ccb7b83bc.jpg"
+    },
+    {
+        category: "dessert",
+        name: "Warm Künefe",
+        description: "Golden shredded kadayif pastry filled with melted cheese, sweet syrup and pistachios.",
+        price: 16,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrJEpUfMoEqWxJNxSBTMfyfornkop2MYhMIddnM7U35g&s=10"
+    },
+    {
+        category: "dessert",
+        name: "Turkish Delight (Lokum)",
+        description: "Soft traditional Turkish confectionery with a sweet and delicate flavour.",
+        price: 12,
+        image: "https://silkroadrecipes.com/wp-content/uploads/2021/09/Traditional-Turkish-Delight-Lokum-square.jpg"
+    },
+    {
+        category: "dessert",
+        name: "Sütlaç",
+        description: "Creamy Turkish rice pudding made with milk, rice and sugar.",
+        price: 10,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb5xvWqJhQn8Gcr_Imr3YGkmX8PDYKEk3-CD--5kJQVQ&s=10"
+    },
+    {
+        category: "dessert",
+        name: "Revani",
+        description: "Traditional semolina cake soaked in sweet lemon syrup.",
+        price: 11,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSa_cg5aoC2MEUudYyxu7gA2HNpCuBKOnPCsMOBWs2LA&s=10"
+    },
+    {
+        category: "dessert",
+        name: "Tulumba",
+        description: "Crispy golden fried dough pastries soaked in sweet syrup.",
+        price: 9,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSheIln7oxKeJTJqJtvzAtmdzfi4kYTbTSkjg-GSjyAOw&s=10"
+    },
+    {
+        category: "pastry",
+        name: "Morning Simit Set",
+        description: "Traditional circular Turkish bread covered with toasted sesame seeds, olives and cheese.",
+        price: 10,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwT_x9o7_13fDyv13gSNDQuWjx9ZCQv57buiYNd5BnwygBfss4ZVWeI9pQ&s=10"
+    },
+    {
+        category: "pastry",
+        name: "Poğaça",
+        description: "Soft Turkish savoury bun with a tender and fluffy texture.",
+        price: 9,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXo6ygTLd_sQdig_5p1H6uLQzVN7xrrF4TFmfHdSzCyA&s=10"
+    },
+    {
+        category: "pastry",
+        name: "Cheese Börek",
+        description: "Traditional flaky pastry filled with delicious savoury cheese and fresh herbs.",
+        price: 13,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2xQO-SGQvqqxTufCHVyh31gTVhz22D2G2SBW4phEixw&s=10"
+    },
+    {
+        category: "pastry",
+        name: "Açma",
+        description: "Soft, ring-shaped Turkish bread with a light buttery taste.",
+        price: 8,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtWbInbqIxJZOhEHS_IlPDKVNHcXKNMinuJkVnXTGFfA&s=10"
+    },
+    {
+        category: "pastry",
+        name: "Katmer",
+        description: "Thin, flaky layered Turkish pastry with a rich traditional filling.",
+        price: 14,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThdwQb_6TSs9y_Q_Rentp5EAZidDQCOTsKQxpzmlixww&s=10"
+    },
+    {
+        category: "beverage",
+        name: "Traditional Turkish Tea",
+        description: "Traditional Turkish black tea served hot in a tulip-shaped glass.",
+        price: 8,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT18EjKMzOmvlfWpVsRG02NMviSRd5eJ4gKX2zN1rZprg&s=10"
+    },
+    {
+        category: "beverage",
+        name: "Saffron Brewed Coffee",
+        description: "Rich and aromatic coffee infused with saffron and prepared traditionally.",
+        price: 12,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoMlSSjrMCZ187HCVY7qgw1Io6Tz_d4cbTr3oHK7IAmA&s=10"
+    },
+    {
+        category: "beverage",
+        name: "Ayran",
+        description: "A refreshing traditional Turkish yoghurt drink with a lightly salty taste.",
+        price: 7,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmTFeFaPuvdRiUZn7k9Q9xh1QM05VArmtGOPA-KNymBw&s=10"
+    },
+    {
+        category: "beverage",
+        name: "Salep",
+        description: "Warm and creamy traditional Turkish milk drink topped with cinnamon.",
+        price: 10,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlwt0kyW2ywMIk2-Rf9EExJdIppCnbCN1X9UT4OIcK1Q&s=10"
+    },
+    {
+        category: "beverage",
+        name: "Pomegranate Juice",
+        description: "Fresh pomegranate juice with a naturally sweet and tangy flavour.",
+        price: 11,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwNG_YsO26b-pV2-ahnFs9T3aPLzJpcJReZL8atD9KLw&s"
+    },
+    {
+        category: "beverage",
+        name: "Turkish Lemonade",
+        description: "Refreshing Turkish-style lemonade with a bright citrus flavour.",
+        price: 9,
+        image: "https://www.slobodenpecat.mk/wp-content/uploads/2020/07/francesca-hotchin-p5eiqkbyiee-unsplash-scaled.jpg"
+    }
+];
+
+function getCart() {
+    try {
+        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateBadge();
+}
+
+function updateBadge() {
+    const cart = getCart();
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("cartCount").textContent = totalQty;
+}
+
+function isSignedIn() {
+    try {
+        const user = JSON.parse(localStorage.getItem(USER_KEY));
+        if (user && user.loggedIn && user.name) return true;
+    } catch (e) {}
+    return localStorage.getItem(GUEST_KEY) === "true";
+}
+
+const menuContainer = document.getElementById("menuProducts");
+
+function displayMenu(filter = "all") {
+    menuContainer.innerHTML = "";
+
+    const categories = [
+        { id: "dessert", title: "A. Turkish Desserts" },
+        { id: "pastry", title: "B. Turkish Pastries" },
+        { id: "beverage", title: "C. Beverages" }
+    ];
+
+    categories.forEach(category => {
+        if (filter !== "all" && filter !== category.id) {
+            return;
+        }
+
+        const heading = document.createElement("h2");
+        heading.className = "category-label";
+        heading.textContent = category.title;
+        menuContainer.appendChild(heading);
+
+        const grid = document.createElement("div");
+        grid.className = "products";
+
+        menu.filter(item => item.category === category.id)
+            .forEach(item => {
+                const card = document.createElement("article");
+                card.className = "product-card";
+                const safeName = item.name.replace(/'/g, "\\'");
+
+                card.innerHTML = `
+                    <img
+                        class="product-image"
+                        src="${item.image}"
+                        alt="${item.name}"
+                        onerror="this.style.display='none'"
+                    >
+                    <div class="product-info">
+                        <div>
+                            <h3>${item.name}</h3>
+                            <p>${item.description}</p>
+                        </div>
+                        <div class="product-bottom">
+                            <span class="price">RM ${item.price.toFixed(2)}</span>
+                            <button type="button" class="order-btn"
+                                onclick="addOrder('${safeName}', ${item.price})">
+                                Add to Order
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+        menuContainer.appendChild(grid);
+    });
+}
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+filterButtons.forEach(button => {
+    button.addEventListener("click", function() {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
+        displayMenu(this.dataset.filter);
+    });
+});
+
+function commitAddOrder(name, price) {
+    const cart = getCart();
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ name: name, price: Number(price), qty: 1 });
+    }
+    saveCart(cart);
+    alert(name + " (RM " + Number(price).toFixed(2) + ") added to your order tray!");
+}
+
+function addOrder(name, price) {
+    if (!isSignedIn()) {
+        pendingItem = { name: name, price: price };
+        document.getElementById("authModal").classList.add("show");
+        return;
+    }
+    commitAddOrder(name, price);
+}
+
+function goToAccount() {
+    window.location.href = "account.html";
+}
+
+function continueAsGuest() {
+    localStorage.setItem(GUEST_KEY, "true");
+    closeAuthModal();
+    alert("Guest have logged in!");
+    if (pendingItem) {
+        commitAddOrder(pendingItem.name, pendingItem.price);
+        pendingItem = null;
+    }
+}
+
+function closeAuthModal() {
+    document.getElementById("authModal").classList.remove("show");
+}
+
+updateBadge();
+displayMenu();
+</script>
+
+</body>
+</html>

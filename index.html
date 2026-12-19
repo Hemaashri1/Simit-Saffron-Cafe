@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Simit &amp; Saffron</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #dddacb;
+      --burgundy: #723c3b;
+      --burgundy-dark: #52352c;
+      --navy: #002d55;
+      --stone: #d9cdc8;
+      --gold: #d99500;
+      --gold-dark: #b77b00;
+      --paper: #f2efe5;
+      --card: #e5d9d1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', Arial, sans-serif;
+      background-color: var(--paper);
+      color: #292522;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background-color: #f4f1ea;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #b7aa9a;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      color: var(--burgundy);
+      font-size: 21px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks a {
+      color: #292522;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .navlinks a.active,
+    .navlinks a:hover {
+      color: var(--gold);
+    }
+
+    .cart-link {
+      color: #292522;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .cart-badge {
+      background-color: var(--burgundy-dark);
+      color: #ffffff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 50%;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #512c2b, #723c3b, #512b2a);
+      color: #ffffff;
+      text-align: center;
+      padding: 85px 20px;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #e6d8d2;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(36px, 6vw, 62px);
+      margin: 14px 0;
+    }
+
+    .hero p {
+      max-width: 580px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+      font-size: 15px;
+      color: #eadbd0;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background-color: var(--gold);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 26px;
+      border-radius: 6px;
+    }
+
+    .hero-btn:hover {
+      background-color: var(--gold-dark);
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 45px auto;
+      padding: 0 22px;
+    }
+
+    .story-box {
+      background-color: var(--stone);
+      padding: 28px 32px;
+      border-radius: 14px;
+      margin-bottom: 40px;
+    }
+
+    .story-box h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 25px;
+      margin-bottom: 10px;
+      color: var(--burgundy);
+    }
+
+    .story-box p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #3d3530;
+    }
+
+    .specials-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 30px;
+      margin-bottom: 14px;
+      color: var(--burgundy);
+      text-align: center;
+    }
+
+    .category-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      color: var(--burgundy);
+      text-align: center;
+      margin: 34px 0 20px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 23px;
+      margin-bottom: 24px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 13px rgba(64, 43, 32, 0.12);
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 22px rgba(64, 43, 32, 0.2);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      display: block;
+      background: var(--stone);
+    }
+
+    .product-info {
+      padding: 19px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .product-info h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 21px;
+      color: var(--burgundy);
+      margin-bottom: 9px;
+    }
+
+    .product-info p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #514943;
+      min-height: 42px;
+    }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .price {
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .order-btn {
+      background: var(--gold);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .order-btn:hover {
+      background: var(--burgundy);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(41, 37, 34, 0.65);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--paper);
+      border-top: 5px solid var(--gold);
+      border-radius: 14px;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-box h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--burgundy);
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: #514943;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-btn-primary {
+      background: var(--gold);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-btn-primary:hover {
+      background: var(--gold-dark);
+    }
+
+    .modal-btn-secondary {
+      background: var(--burgundy);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-btn-secondary:hover {
+      background: var(--burgundy-dark);
+    }
+
+    .modal-btn-cancel {
+      background: transparent;
+      color: #514943;
+      border: 1px solid #b7aa9a;
+      border-radius: 6px;
+      padding: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: var(--burgundy);
+      color: #f2e9dc;
+      padding: 40px 20px;
+      margin-top: 60px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #f0d69e;
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      display: block;
+      color: #f2e9dc;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+
+    .footer-col a:hover {
+      color: #f0d69e;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 14px 20px;
+        justify-content: center;
+      }
+
+      .nav-right {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .navlinks {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .hero {
+        padding: 60px 18px;
+      }
+
+      .products,
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html#home" class="brand">SIMIT <span>&amp;</span> SAFFRON ❖</a>
+
+    <div class="nav-right">
+      <nav aria-label="Main Navigation">
+        <ul class="navlinks">
+          <li><a href="index.html#home" class="active">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="order.html">Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="account.html">Account</a></li>
+          <li><a href="#footer">About</a></li>
+        </ul>
+      </nav>
+
+      <a href="order.html" class="cart-link">
+        Tray <span class="cart-badge" id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <p class="hero-tag">A Taste of Anatolia • FSKTM, UTHM</p>
+    <h1 id="heroGreeting">Welcome to Simit &amp; Saffron</h1>
+    <p>Discover the warmth of Turkish bakery culture through traditional desserts, freshly baked pastries, and refreshing beverages.</p>
+    <a href="menu.html" class="hero-btn">Explore Full Menu</a>
+  </section>
+
+  <main class="container">
+    <section class="story-box" id="story">
+      <h2>Our Story &amp; Hospitality</h2>
+      <p>Located at FSKTM, UTHM, Simit &amp; Saffron celebrates warm Anatolian hospitality with freshly baked sesame rings, fragrant saffron infusions, and classic café treats made to be shared.</p>
+    </section>
+
+    <section id="specials">
+      <h2 class="specials-title">Today's Specials</h2>
+
+      <h3 class="category-heading">Pastries</h3>
+      <div class="products">
+        <article class="product-card">
+          <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwT_x9o7_13fDyv13gSNDQuWjx9ZCQv57buiYNd5BnwygBfss4ZVWeI9pQ&s=10" alt="Morning Simit Set" onerror="this.style.display='none'">
+          <div class="product-info">
+            <div>
+              <h3>Morning Simit Set</h3>
+              <p>Golden sesame-crusted simit paired with olives and white cheese.</p>
+            </div>
+            <div class="product-bottom">
+              <span class="price">RM 10.00</span>
+              <button type="button" class="order-btn" onclick="addToTray('Morning Simit Set', 10.00)">Add to Tray</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2xQO-SGQvqqxTufCHVyh31gTVhz22D2G2SBW4phEixw&s=10" alt="Cheese Börek" onerror="this.style.display='none'">
+          <div class="product-info">
+            <div>
+              <h3>Cheese Börek</h3>
+              <p>Flaky layered pastry filled with warm feta and fresh herbs.</p>
+            </div>
+            <div class="product-bottom">
+              <span class="price">RM 13.00</span>
+              <button type="button" class="order-btn" onclick="addToTray('Cheese Börek', 13.00)">Add to Tray</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="category-heading">Desserts</h3>
+      <div class="products">
+        <article class="product-card">
+          <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrJEpUfMoEqWxJNxSBTMfyfornkop2MYhMIddnM7U35g&s=10" alt="Warm Künefe" onerror="this.style.display='none'">
+          <div class="product-info">
+            <div>
+              <h3>Warm Künefe</h3>
+              <p>Crispy shredded pastry with stretchy cheese, sweet syrup, and pistachios.</p>
+            </div>
+            <div class="product-bottom">
+              <span class="price">RM 16.00</span>
+              <button type="button" class="order-btn" onclick="addToTray('Warm Künefe', 16.00)">Add to Tray</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img class="product-image" src="https://cdn.tasteatlas.com/images/recipes/105a4e88dca44f4a81dbaf6ccb7b83bc.jpg" alt="Pistachio Baklava" onerror="this.style.display='none'">
+          <div class="product-info">
+            <div>
+              <h3>Pistachio Baklava</h3>
+              <p>Crisp phyllo layers brushed with butter, honey, and roasted pistachios.</p>
+            </div>
+            <div class="product-bottom">
+              <span class="price">RM 15.00</span>
+              <button type="button" class="order-btn" onclick="addToTray('Pistachio Baklava', 15.00)">Add to Tray</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="category-heading">Beverages</h3>
+      <div class="products">
+        <article class="product-card">
+          <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoMlSSjrMCZ187HCVY7qgw1Io6Tz_d4cbTr3oHK7IAmA&s=10" alt="Saffron Brewed Coffee" onerror="this.style.display='none'">
+          <div class="product-info">
+            <div>
+              <h3>Saffron Brewed Coffee</h3>
+              <p>Slow-brewed with a hint of saffron, served with traditional lokum.</p>
+            </div>
+            <div class="product-bottom">
+              <span class="price">RM 12.00</span>
+              <button type="button" class="order-btn" onclick="addToTray('Saffron Brewed Coffee', 12.00)">Add to Tray</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT18EjKMzOmvlfWpVsRG02NMviSRd5eJ4gKX2zN1rZprg&s=10" alt="Traditional Turkish Tea" onerror="this.style.display='none'">
+          <div class="product-info">
+            <div>
+              <h3>Traditional Turkish Tea</h3>
+              <p>Rich, aromatic black tea served hot in a classic tulip glass.</p>
+            </div>
+            <div class="product-bottom">
+              <span class="price">RM 8.00</span>
+              <button type="button" class="order-btn" onclick="addToTray('Traditional Turkish Tea', 8.00)">Add to Tray</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-box">
+      <h3 id="authModalTitle">Sign In to Continue</h3>
+      <p>Please log in or create an account to add items to your tray, or continue as a guest.</p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn-primary" onclick="goToAccount()">Login / Create Account</button>
+        <button type="button" class="modal-btn-secondary" onclick="continueAsGuest()">Sign In as Guest</button>
+        <button type="button" class="modal-btn-cancel" onclick="closeAuthModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>SIMIT &amp; SAFFRON ❖</h4>
+        <p>Freshly baked simit, saffron-kissed coffee, flaky pastries, and sweet desserts served with warm hospitality.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html#home">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="order.html">Order</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
+        <a href="#footer">About</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>FSKTM, UTHM, Parit Raja, Batu Pahat, Johor, Malaysia</p>
+        <p>Daily: 9:00 AM – 10:00 PM</p>
+        <p>Phone: +60 7-123 4567</p>
+        <p>Email: hello@simitandsaffron.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CART_KEY = "simitSaffronCart";
+    const USER_KEY = "simitSaffronUser";
+    const GUEST_KEY = "simitSaffronGuest";
+    let pendingItem = null;
+
+    function getCart() {
+      try {
+        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateBadge();
+    }
+
+    function updateBadge() {
+      const cart = getCart();
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    function isSignedIn() {
+      try {
+        const user = JSON.parse(localStorage.getItem(USER_KEY));
+        if (user && user.loggedIn && user.name) return true;
+      } catch (e) {}
+      return localStorage.getItem(GUEST_KEY) === "true";
+    }
+
+    function commitAddToTray(name, price) {
+      const cart = getCart();
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name: name, price: Number(price), qty: 1 });
+      }
+      saveCart(cart);
+      alert(name + " (RM " + Number(price).toFixed(2) + ") added to your tray!");
+    }
+
+    function addToTray(name, price) {
+      if (!isSignedIn()) {
+        pendingItem = { name: name, price: price };
+        document.getElementById("authModal").classList.add("show");
+        return;
+      }
+      commitAddToTray(name, price);
+    }
+
+    function goToAccount() {
+      window.location.href = "account.html";
+    }
+
+    function continueAsGuest() {
+      localStorage.setItem(GUEST_KEY, "true");
+      closeAuthModal();
+      updateGreeting();
+      alert("Guest have logged in!");
+      if (pendingItem) {
+        commitAddToTray(pendingItem.name, pendingItem.price);
+        pendingItem = null;
+      }
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("show");
+    }
+
+    function updateGreeting() {
+      const greetingEl = document.getElementById("heroGreeting");
+      try {
+        const user = JSON.parse(localStorage.getItem(USER_KEY));
+        if (user && user.loggedIn && user.name) {
+          greetingEl.textContent = "Hello, " + user.name + "!";
+          return;
+        }
+      } catch (e) {}
+      if (localStorage.getItem(GUEST_KEY) === "true") {
+        greetingEl.textContent = "Hello, Guest!";
+      } else {
+        greetingEl.textContent = "Welcome to Simit & Saffron";
+      }
+    }
+
+    updateBadge();
+    updateGreeting();
+  </script>
+</body>
+</html>
